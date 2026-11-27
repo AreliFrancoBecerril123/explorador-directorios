@@ -1,7 +1,7 @@
 """Punto de entrada de la aplicación NiceGUI."""
 
 from __future__ import annotations
-
+import os
 from nicegui import ui
 
 from ui.components import construir_pagina
@@ -20,7 +20,7 @@ def iniciar() -> None:
         favicon="🗂️",
         reload=False,
         show=True,
-        port=8080,
+        port=int(os.environ.get("PORT", 8080)),
     )
 
 
